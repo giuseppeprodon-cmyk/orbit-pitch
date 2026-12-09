@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT – Final Pitch</title>
+<link rel="icon" href="assets/planet.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+<style>
+:root{--bg:#0B0918;--ink:#14111F;--txt:#F3F0E8;--mut:#B9B4CC;--dim:#8C88A3;--lime:#CDFB5A;--cyan:#3DE7FF;--vio:#9B7BFF;--pink:#FF3DCB;
+  --syne:'Syne',Arial,sans-serif;--sans:'DM Sans',Arial,sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden;font-family:var(--sans);color:var(--txt)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:radial-gradient(1200px 760px at 92% -12%,rgba(155,123,255,.30),transparent 62%),radial-gradient(1000px 700px at -8% 112%,rgba(61,231,255,.13),transparent 60%),linear-gradient(135deg,#0B0918 0%,#0B0918 45%,#1A1438 80%,#261C55 100%)}
+#stars{position:absolute;inset:0;width:1920px;height:1080px}
+.neb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-60px,-30px) scale(1)}to{transform:translate(70px,40px) scale(1.15)}}
+.slide{position:absolute;inset:0;padding:150px 128px 150px;opacity:0;visibility:hidden;transform:scale(1.035);filter:blur(10px);
+  transition:opacity .75s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .75s ease,visibility 0s linear .9s}
+.slide.active{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .75s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .75s ease,visibility 0s}
+.slide.past{transform:scale(.97)}
+/* chrome */
+.rail{position:absolute;left:128px;top:56px;display:flex;gap:16px;align-items:center}
+.rail img{height:40px}
+.rail p{font:700 24px var(--mono);letter-spacing:2px}.rail p span{color:var(--dim);font-weight:500}
+.eq{display:flex;gap:4px;align-items:flex-end;height:28px;margin-left:8px}
+.eq i{width:5px;height:28px;border-radius:3px;background:var(--lime);transform-origin:50% 100%;animation:eq 1.1s ease-in-out infinite}
+.eq i:nth-child(2){background:var(--cyan);animation-delay:-.4s;animation-duration:.9s}.eq i:nth-child(3){background:var(--vio);animation-delay:-.7s;animation-duration:1.3s}.eq i:nth-child(4){background:var(--pink);animation-delay:-.2s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.escp{position:absolute;right:128px;top:48px;width:132px}
+.base{position:absolute;left:128px;right:128px;top:986px;display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font:24px var(--mono);color:var(--dim);letter-spacing:1px}
+.base b{color:var(--lime)}
+#progress{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--vio),var(--pink));transition:width .6s cubic-bezier(.2,.8,.2,1);z-index:5}
+/* type */
+.kick{display:flex;gap:14px;align-items:center;font:700 24px var(--mono);letter-spacing:4px;text-transform:uppercase;color:var(--lime)}
+.kick:before{content:'';width:40px;height:3px;background:var(--lime)}
+.h1{font:800 58px/1.05 var(--syne);letter-spacing:-1.5px;margin-top:18px}
+.h0{font:800 96px/1 var(--syne);letter-spacing:-4px}
+.grad{background:linear-gradient(90deg,#CDFB5A,#3DE7FF,#CDFB5A);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s ease-in-out infinite alternate}
+.grad2{background:linear-gradient(90deg,#9B7BFF,#FF3DCB,#9B7BFF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s ease-in-out infinite alternate}
+@keyframes sh{from{background-position:0% 50%}to{background-position:100% 50%}}
+.big{font:800 96px/1 var(--syne);letter-spacing:-4px;white-space:nowrap}
+.t32{font-size:32px;line-height:1.3}.t28{font-size:28px;line-height:1.35;color:var(--mut)}.t24{font-size:24px;line-height:1.35;color:var(--mut)}
+.t32 b,.t28 b,.t24 b{color:var(--txt)}
+.mono{font-family:var(--mono);letter-spacing:1px}
+.src{font:24px var(--mono);color:var(--dim)}
+.pill{display:inline-block;font:700 24px var(--mono);letter-spacing:1px;color:var(--ink);background:var(--lime);padding:8px 20px;border-radius:999px;white-space:nowrap}
+.pill.cyan{background:var(--cyan)}.pill.vio{background:var(--vio)}.pill.pink{background:var(--pink)}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 80px rgba(0,0,0,.35)}
+.abs{position:absolute}
+.c-lime{color:var(--lime)}.c-cyan{color:var(--cyan)}.c-vio{color:var(--vio)}.c-pink{color:var(--pink)}.c-mut{color:var(--mut)}
+/* entrance animations (play when slide becomes active) */
+.a{opacity:0}
+.slide.active .a{animation:var(--an,rise) .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.pop{--an:pop}.left{--an:left}.right{--an:right}.fade{--an:fade}.drop{--an:drop}
+@keyframes rise{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-50px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* fragments (one per click) */
+.f{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1.2),filter .7s ease}
+.f.zoom{transform:scale(.75)}.f.fl{transform:translateX(-80px)}.f.fr{transform:translateX(80px)}
+.f.on{opacity:1;transform:none;filter:none}
+.grow{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .25s}
+.on .grow,.slide.active .grow.auto{transform:scaleX(1)}
+.growy{transform:scaleY(0);transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.growy.dn{transform-origin:50% 0}
+.slide.active .growy{transform:scaleY(1)}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.spin{animation:spin 40s linear infinite}.spin.rev{animation-direction:reverse;animation-duration:60s}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* notes overlay */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(11,9,24,.94);border-top:2px solid var(--lime);padding:18px 28px;font:18px/1.45 var(--sans);color:var(--txt);display:none;z-index:20}
+#notes.show{display:block}#notes .meta{font:14px var(--mono);color:var(--lime);margin-bottom:8px;display:flex;gap:24px}
+#help{position:fixed;right:14px;bottom:14px;font:12px var(--mono);color:#666;z-index:19;opacity:.0;transition:opacity .4s}
+body:hover #help{opacity:.8}
+/* video */
+#vid{position:absolute;left:128px;top:300px;width:1080px;height:608px;border-radius:18px;background:#000;object-fit:cover;z-index:2}
+#vid.inline{position:absolute;left:0;top:0;width:1920px;height:1080px;border-radius:0;z-index:30;object-fit:contain}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="stars" width="1920" height="1080"></canvas>
+<div class="neb" style="left:1300px;top:-200px;width:700px;height:500px;background:#9B7BFF"></div>
+<div class="neb" style="left:-200px;top:700px;width:700px;height:500px;background:#3DE7FF;animation-delay:-8s;opacity:.18"></div>
+
+<!-- ============ 1 INTRO ============ -->
+<section class="slide" data-label="ORBIT" data-title="Intro" data-notes="[0:35] (Before clicking, slowly:) “Before we start: think of an artist you love. Maybe someone small, someone you found before anyone else.” (Pause.) “Every star deserves a chance to shine.” [CLICK] “Discover them before the world does.” [CLICK] “Fuel them. Watch them rise. That’s ORBIT: fans fund the next project of the artists they love — an EP, a music video, a vinyl run, a club night — and get perks money can’t buy, and soon a share of the revenue. No label. Just fans.”">
+  <div class="abs" style="left:1060px;top:140px;width:800px;height:800px">
+    <svg class="abs" width="800" height="800" viewBox="0 0 800 800" style="left:0;top:0">
+      <g id="viz" transform="translate(400 400)"></g>
+    </svg>
+    <div class="abs spin" style="left:40px;top:40px;width:720px;height:720px"><div class="abs" style="inset:250px 0;border:2px solid rgba(155,123,255,.55);border-radius:50%;transform:rotate(-14deg)"></div></div>
+    <div class="abs spin rev" style="left:0;top:0;width:800px;height:800px"><div class="abs" style="inset:300px 20px;border:2px solid rgba(255,61,203,.4);border-radius:50%;transform:rotate(10deg)"></div><div class="abs" style="left:770px;top:388px;width:22px;height:22px;border-radius:50%;background:var(--lime);box-shadow:0 0 30px var(--lime)"></div></div>
+    <img class="a pop float abs" src="assets/planet.png" alt="ORBIT planet" style="left:170px;top:250px;width:460px;--d:.2s;filter:drop-shadow(0 0 60px rgba(61,231,255,.45))">
+  </div>
+  <div class="abs" style="left:128px;top:250px;width:960px">
+    <p class="kick a" style="--d:.1s">The fan-powered label</p>
+    <p class="a" style="--d:.25s;font:800 200px/0.9 var(--syne);letter-spacing:-9px;margin-top:20px"><span class="grad">ORBIT</span></p>
+    <p class="a" style="--d:.6s;font:700 52px/1.15 var(--syne);letter-spacing:-1.5px;margin-top:40px">Every star deserves<br>a chance to shine.</p>
+    <p class="f" style="font:500 38px/1.3 var(--sans);color:var(--mut);margin-top:34px">Discover them <b style="color:var(--txt)">before the world does.</b></p>
+    <div class="f" style="display:flex;gap:24px;margin-top:22px;font:800 46px var(--syne);letter-spacing:-1.5px;white-space:nowrap"><span class="c-lime">Fuel them.</span><span class="c-pink">Watch them rise.</span></div>
+  </div>
+</section>
+
+<!-- ============ 2 PROBLEM ============ -->
+<section class="slide" data-label="PROBLEM" data-title="Problem" data-notes="[0:30] “Great music is dying in the drafts folder. Making music costs money, and emerging artists pay for it themselves.” [CLICK] “We asked 22 emerging artists: 45% had to cut a project and paid from their own savings.” [CLICK] “The UK Musicians’ Census: 8 in 10 musicians face barriers that hold their career back.” [CLICK] “And 64% of independent artists say money is their number one challenge. The talent is there. The money isn’t.”">
+  <div class="abs" style="left:128px;top:150px;width:900px">
+    <p class="kick a">The problem</p>
+    <p class="a" style="--d:.15s;font:800 88px/1.02 var(--syne);letter-spacing:-3.5px;margin-top:26px">Great music<br>is dying in the<br><span class="grad2">drafts folder.</span></p>
+    <p class="t32 a" style="--d:.4s;color:var(--mut);margin-top:30px;width:820px">Making music costs money, and emerging artists pay for it <b style="color:var(--txt)">themselves.</b></p>
+  </div>
+  <div class="abs card a right" style="--d:.35s;left:1060px;top:170px;width:732px;padding:0;overflow:hidden">
+    <div style="height:46px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:9px;padding-left:18px;border-bottom:1px solid rgba(255,255,255,.1)"><i style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></i><i style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></i><i style="width:12px;height:12px;border-radius:50%;background:#28C840"></i><span class="mono" style="font-size:24px;color:var(--mut);margin-left:18px">~/Music/Drafts</span></div>
+    <div id="drafts" style="padding:12px 24px 18px"></div>
+  </div>
+  <div class="abs" style="left:128px;top:710px;width:1664px;display:flex;gap:40px">
+    <div class="f" style="flex:1"><div style="display:flex;align-items:baseline;gap:18px"><p class="big c-pink" data-count="45" data-suf="%">0%</p><p class="t24" style="flex:1">cut a project <b>and</b> paid from their own savings</p></div><div style="height:10px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:16px"><div class="grow" style="width:45%;height:10px;border-radius:6px;background:var(--pink);box-shadow:0 0 24px var(--pink)"></div></div><p class="src" style="margin-top:12px">Our survey · 22 artists</p></div>
+    <div class="f" style="flex:1"><div style="display:flex;align-items:baseline;gap:18px"><p class="big c-lime" data-count="8" data-suf="/10">0/10</p><p class="t24" style="flex:1">musicians face barriers that hold their career back</p></div><div style="height:10px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:16px"><div class="grow" style="width:80%;height:10px;border-radius:6px;background:var(--lime);box-shadow:0 0 24px var(--lime)"></div></div><p class="src" style="margin-top:12px">Musicians’ Census 2023 · n=5,867</p></div>
+    <div class="f" style="flex:1"><div style="display:flex;align-items:baseline;gap:18px"><p class="big c-vio" data-count="64" data-suf="%">0%</p><p class="t24" style="flex:1">of independent artists say money is their #1 challenge</p></div><div style="height:10px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:16px"><div class="grow" style="width:64%;height:10px;border-radius:6px;background:var(--vio);box-shadow:0 0 24px var(--vio)"></div></div><p class="src" style="margin-top:12px">Xposure Music 2025</p></div>
+  </div>
+</section>
+
+<!-- ============ 3 SOLUTION ============ -->
+<section class="slide" data-label="SOLUTION" data-title="Solution" data-notes="[0:40] “ORBIT works in three steps. One: Discover. Fans find new artists and the next project they want to make — we call it a Drop.” [CLICK] “Two: Back. Fans fund the Drop and unlock perks. The budget is public, so they see where every euro goes, and the artist is paid at each milestone.” [CLICK] “Three: Invest — and this is what makes us different. From 2028, fans can also share the revenue, through a licensed partner. Kickstarter gives you a t-shirt. ORBIT gives you a stake.” [CLICK] “And the perks are what fans really come for: signed vinyl, exclusive merch, early access, private concerts, meeting the artist.” [CLICK] “But the one fans asked for most at our CIC test: a share of the revenue. Fans earn when the music earns.”">
+  <p class="kick a">The solution</p>
+  <p class="h1 a" style="--d:.12s">Fans back artists. <span class="grad">Soon, they invest.</span></p>
+  <svg class="abs a fade" style="--d:.3s;left:128px;top:290px" width="1664" height="420" viewBox="0 0 1664 420"><path d="M230 210 C 520 40, 700 40, 832 210 S 1150 380, 1434 210" fill="none" stroke="rgba(205,251,90,.5)" stroke-width="3" stroke-dasharray="10 14"><animate attributeName="stroke-dashoffset" from="0" to="-240" dur="4s" repeatCount="indefinite"/></path></svg>
+  <div class="abs" style="left:128px;top:290px;width:1664px;height:420px">
+    <div class="abs a pop" style="--d:.35s;left:40px;top:20px;width:380px;height:380px" data-bubble="cyan">
+      <div class="abs pulse" style="inset:0;border-radius:50%;border:2px solid var(--cyan)"></div>
+      <div class="abs" style="inset:0;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(61,231,255,.35),rgba(11,9,24,.6) 70%);border:2px solid var(--cyan);box-shadow:0 0 80px rgba(61,231,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:40px">
+        <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#3DE7FF" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <p class="mono" style="font-size:24px;font-weight:700;color:var(--cyan)">01</p><p style="font:800 48px var(--syne);letter-spacing:-1px">Discover</p><p class="t24" style="color:var(--txt)">Find new artists and their next <b>Drop</b></p></div>
+    </div>
+    <div class="abs f zoom" style="left:642px;top:20px;width:380px;height:380px">
+      <div class="abs pulse" style="inset:0;border-radius:50%;border:2px solid var(--lime);animation-delay:-.8s"></div>
+      <div class="abs" style="inset:0;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(205,251,90,.3),rgba(11,9,24,.6) 70%);border:2px solid var(--lime);box-shadow:0 0 80px rgba(205,251,90,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:40px">
+        <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#CDFB5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg>
+        <p class="mono" style="font-size:24px;font-weight:700;color:var(--lime)">02</p><p style="font:800 48px var(--syne);letter-spacing:-1px">Back</p><p class="t24" style="color:var(--txt)">Fund it, unlock perks. <b>Every euro shown.</b></p></div>
+    </div>
+    <div class="abs f zoom" style="left:1244px;top:20px;width:380px;height:380px">
+      <div class="abs pulse" style="inset:0;border-radius:50%;border:2px solid var(--pink);animation-delay:-1.6s"></div>
+      <div class="abs" style="inset:0;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(255,61,203,.35),rgba(11,9,24,.6) 70%);border:2px solid var(--pink);box-shadow:0 0 90px rgba(255,61,203,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:40px">
+        <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#FF3DCB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+        <p class="mono" style="font-size:24px;font-weight:700;color:var(--pink)">03 · 2028</p><p style="font:800 48px var(--syne);letter-spacing:-1px">Invest</p><p class="t24" style="color:var(--txt)">A <b>share of the revenue</b>, via a licensed partner</p></div>
+    </div>
+  </div>
+  <div class="abs f" style="left:128px;top:770px;width:1060px">
+    <p class="mono" style="font-size:24px;font-weight:700;letter-spacing:3px;color:var(--mut);margin-bottom:16px">PERKS MONEY CAN’T BUY</p>
+    <div id="perks" style="display:flex;flex-wrap:wrap;gap:12px"></div>
+  </div>
+  <div class="abs f zoom" style="left:1210px;top:740px;width:582px;height:210px">
+    <div class="abs pulse" style="inset:0;border-radius:28px;border:2px solid var(--lime);animation-duration:3s"></div>
+    <div class="abs" style="inset:0;border-radius:28px;background:linear-gradient(120deg,rgba(205,251,90,.22),rgba(61,231,255,.08));border:2px solid var(--lime);box-shadow:0 0 90px rgba(205,251,90,.35);padding:26px 30px;display:flex;flex-direction:column;gap:8px">
+      <span class="pill" style="font-size:20px;padding:6px 14px;align-self:flex-start">ONLY ON ORBIT</span><p style="font:800 38px var(--syne);letter-spacing:-1px;white-space:nowrap">Revenue share</p>
+      <p class="t24" style="color:var(--txt)">Fans earn when the music earns. The perk fans picked most at our CIC test.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 WHY NOW ============ -->
+<section class="slide" data-label="WHY NOW" data-title="Why now" data-notes="[0:20] “Why now? Money in music is moving to fans.” [CLICK] “Fan-driven revenue — merch, live, brands — grew 21.5% in 2025, the fastest-growing part of the music business, faster than streaming for the first time.” [CLICK] “Goldman Sachs estimates superfans could add up to 4.3 billion dollars a year.” [CLICK] “Meanwhile, since 2024 Spotify pays nothing on tracks under 1,000 streams a year — exactly where emerging artists start. The window is open now.” Sources: MIDiA Research 2025 (expanded rights +21.5%); Goldman Sachs Music in the Air; Spotify royalty policy (April 2024).">
+  <p class="kick a">Why now</p>
+  <p class="a" style="--d:.12s;font:800 84px/1.02 var(--syne);letter-spacing:-3px;margin-top:22px">Fans are the <span class="grad">new money</span><br>in music.</p>
+  <div class="abs" style="left:128px;top:520px;width:1664px;display:flex">
+    <div class="f zoom" style="flex:1;padding-right:40px"><p class="mono c-lime" style="font-size:24px;font-weight:700;letter-spacing:3px">FAN ECONOMY · 2025</p><p class="big c-lime" style="margin-top:22px;text-shadow:0 0 60px rgba(205,251,90,.4)" data-count="21.5" data-dec="1" data-pre="+" data-suf="%">+0%</p><p class="t32" style="margin-top:22px">fan-driven revenue (merch, live, brands): the <b>fastest-growing</b> part of music</p></div>
+    <div class="f zoom" style="flex:1;padding:0 40px;border-left:1px solid rgba(255,255,255,.14)"><p class="mono c-vio" style="font-size:24px;font-weight:700;letter-spacing:3px">SUPERFANS</p><p class="big c-vio" style="margin-top:22px;text-shadow:0 0 60px rgba(155,123,255,.5)" data-count="4.3" data-dec="1" data-pre="$" data-suf="B">$0B</p><p class="t32" style="margin-top:22px">extra revenue a year the industry could earn from <b>superfans</b></p></div>
+    <div class="f zoom" style="flex:1;padding-left:40px;border-left:1px solid rgba(255,255,255,.14)"><p class="mono c-pink" style="font-size:24px;font-weight:700;letter-spacing:3px">STREAMING</p><p class="big c-pink" style="margin-top:22px;text-shadow:0 0 60px rgba(255,61,203,.5)">0€</p><p class="t32" style="margin-top:22px">Spotify pays on tracks <b>under 1,000 streams</b> a year: where emerging artists live</p></div>
+  </div>
+  <p class="src abs a fade" style="--d:.6s;left:128px;top:900px">MIDiA Research 2025 · Goldman Sachs, Music in the Air · Spotify royalty policy since 2024</p>
+</section>
+
+<!-- ============ 5 MARKET ============ -->
+<section class="slide" data-label="MARKET" data-title="Market" data-notes="[0:40] “How big is this? We start with artists, because they pay and they bring their fans. About 7 million artists release music without a label: a 2.3 billion euro market. Career artists in Europe: 264 million. Our beachhead is electronic artists and DJs in Europe, 40 million, and by 2029 we need only 3.8% of them to reach 1.05 million euros of revenue.” [CLICK] “But here is the real opportunity. Every artist brings fans. There are 837 million paid streaming users, and one in five is a superfan: about 167 million people who spend more than anyone else on music. Artists get us in. Fans are the prize.” Sources: TAM–SOM = artists × €330 ORBIT revenue per artist a year (MIDiA); SOM = 2029 revenue in our model; IFPI 2026; Luminate 2025; Goldman Sachs.">
+  <p class="kick a">Market</p>
+  <p class="h1 a" style="--d:.12s">Artists get us in. <span class="grad2">Fans are the prize.</span></p>
+  <div class="abs a fade" style="--d:.2s;left:128px;top:300px;display:flex;gap:14px;align-items:center"><span class="pill">PHASE 1 · NOW</span><span style="font:700 28px var(--sans)">Artists pay</span></div>
+  <div class="abs" style="left:128px;top:370px;width:540px;height:540px" id="rings"></div>
+  <div class="abs f fl" style="left:720px;top:560px;width:300px;text-align:center"><svg width="260" height="40" viewBox="0 0 260 40"><path d="M0 20 H240" stroke="#CDFB5A" stroke-width="3" stroke-dasharray="10 10"><animate attributeName="stroke-dashoffset" from="0" to="-40" dur="1s" repeatCount="indefinite"/></path><path d="M228 6 L252 20 L228 34" fill="none" stroke="#CDFB5A" stroke-width="3"/></svg><p class="t24" style="margin-top:10px">every artist brings<br><b>their fans</b></p></div>
+  <div class="abs f zoom" style="left:1100px;top:300px;width:700px;height:640px">
+    <div style="display:flex;gap:14px;align-items:center"><span class="pill pink">PHASE 2 · LONG TERM</span><span style="font:700 28px var(--sans)">Fans spend</span></div>
+    <div class="abs pulse" style="left:60px;top:80px;width:540px;height:540px;border-radius:50%;border:2px solid rgba(255,61,203,.6)"></div>
+    <div class="abs" style="left:60px;top:80px;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(255,61,203,.55),rgba(155,123,255,.3) 45%,rgba(11,9,24,.2) 75%);border:2px solid var(--pink);box-shadow:0 0 120px rgba(255,61,203,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center">
+      <p class="big" data-count="167" data-suf="M" style="font-size:110px">0M</p><p style="font:700 30px var(--sans)">superfans</p><p class="t24" style="color:var(--txt);width:380px">20% of 837M paid streaming users</p><p class="c-lime" style="font:800 40px var(--syne);margin-top:8px">$4.3B / year</p></div>
+  </div>
+</section>
+
+<!-- ============ 6 PRODUCT ============ -->
+<section class="slide" data-label="PRODUCT" data-title="Product" data-notes="[0:50 incl. 36s video] “This is not just an idea. Here is the product.” [CLICK — the video opens full screen and plays; stay quiet.] (When it ends:) “Next: we close our 200k pre-seed and run 10 pilot Drops in Berlin in the first quarter of 2027, launch Berlin with a payment partner during 2027, open Invest with a licensed partner in January 2028, and launch ORBIT Pro and the Fan Club at the end of 2028.”">
+  <p class="kick a">Product</p>
+  <p class="h1 a" style="--d:.12s">Not an idea. <span class="grad">A working product.</span></p>
+  <div class="abs a pop" style="--d:.3s;left:128px;top:300px;width:1080px;height:608px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:0 40px 100px rgba(0,0,0,.6)">
+    <img src="assets/demo-poster.jpg" alt="ORBIT demo video preview" style="width:100%;height:100%;object-fit:cover;opacity:.7">
+    <div class="abs pulse" style="left:440px;top:204px;width:200px;height:200px;border-radius:50%;border:3px solid var(--lime)"></div>
+    <div class="abs" style="left:440px;top:204px;width:200px;height:200px;border-radius:50%;background:var(--lime);box-shadow:0 0 90px rgba(205,251,90,.7);display:flex;align-items:center;justify-content:center"><svg width="80" height="80" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#14111F"/></svg></div>
+    <div class="abs" style="left:0;right:0;bottom:0;height:130px;background:linear-gradient(transparent,rgba(11,9,24,.95))"></div><p class="abs mono" style="left:0;right:0;top:430px;text-align:center"><span class="pill" style="background:rgba(11,9,24,.85);color:var(--lime);border:1px solid var(--lime)">CLICK TO PLAY · 36s</span></p>
+  </div>
+  <video id="vid" src="assets/demo.mp4" preload="auto" playsinline style="display:none"></video>
+  <span class="f" data-action="video" style="position:absolute;width:1px;height:1px"></span>
+  <div class="abs" style="left:1278px;top:310px;width:514px">
+    <div class="abs" style="left:10px;top:14px;width:2px;height:560px;background:linear-gradient(#CDFB5A,#FF3DCB);opacity:.5"></div>
+    <div id="timeline" style="display:flex;flex-direction:column;gap:30px"></div>
+  </div>
+</section>
+
+<!-- ============ 7 TEAM ============ -->
+<section class="slide" data-label="TEAM" data-title="Team" data-notes="[0:35] “Who are we? We come from different countries, speak different languages, and grew up in different cultures. But there’s one language we all share: music. Beatrice lives for electronic music, Giuseppe for techno and DJing, Laasya for pop, CC for K-pop and hip-hop.” [CLICK] “And we are not outsiders: between us we know more than 200 artists, DJs and collectives in Milan and Berlin, we work closely with 11 clubs, labels and promoters in Milan, and in one evening at CIC Berlin 8 artists joined our beta. Our network brings the first artists — and their fans — at almost zero cost. That is our unfair advantage.”">
+  <p class="kick a">Team</p>
+  <p class="h1 a" style="--d:.12s">Four cultures. <span class="grad">One language: music.</span></p>
+  <div class="abs a fade" style="--d:.2s;left:90px;top:290px;width:960px;height:640px" id="orbitTeam">
+    <div class="abs" style="left:80px;top:170px;width:800px;height:340px;border-radius:50%;border:2px dashed rgba(155,123,255,.5)"></div>
+    <img src="assets/planet.png" alt="ORBIT planet" class="abs float" style="left:360px;top:260px;width:240px;filter:drop-shadow(0 0 40px rgba(61,231,255,.5))">
+  </div>
+  <div class="abs" style="left:1080px;top:300px;width:712px">
+    <p class="a" style="--d:.4s;font:500 italic 32px/1.4 var(--sans);color:var(--txt);border-left:4px solid var(--lime);padding-left:26px">“We come from different countries, speak different languages, and grew up in different cultures. But there’s one language we all share: <b class="c-lime" style="font-style:normal">music</b>. It’s what brings the four of us together — and what we’re most passionate about.”</p>
+    <div class="f" style="margin-top:40px;display:flex;flex-direction:column;gap:16px">
+      <div class="card" style="padding:18px 24px;display:flex;gap:20px;align-items:center"><p class="big c-vio" style="font-size:54px;letter-spacing:-2px;width:200px" data-count="200" data-suf="+">0+</p><p class="t24" style="color:var(--txt)">artists, DJs &amp; collectives we know in <b>Milan &amp; Berlin</b></p></div>
+      <div class="card" style="padding:18px 24px;display:flex;gap:20px;align-items:center"><p class="big c-pink" style="font-size:54px;letter-spacing:-2px;width:200px" data-count="11">0</p><p class="t24" style="color:var(--txt)">clubs, labels &amp; promoters we work with closely in <b>Milan</b></p></div>
+      <div class="card" style="padding:18px 24px;display:flex;gap:20px;align-items:center"><p class="big c-cyan" style="font-size:54px;letter-spacing:-2px;width:200px" data-count="8">0</p><p class="t24" style="color:var(--txt)">artists joined our beta <b>in one night</b> at CIC Berlin</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 MODEL ============ -->
+<section class="slide" data-label="MODEL" data-title="Business model" data-notes="[0:30] “How do we make money? We only earn when fans fund a Drop. Artists start for free and pay a success fee — 6% in our launch year, 8% after — only if the Drop is funded. Fans join for free and add a small service fee on each pledge, 0.75 to 1.25%.” [CLICK] “In total about 10% of what fans raise stays with us, like Kickstarter or Patreon. If a Drop isn’t funded, nobody pays.” [CLICK] [CLICK] “Once we have 1,500 artists and 100k fans, we add ORBIT Pro for artists at 9.99 a month and the Fan Club for fans at 4.99, and Invest earns 1% a year.”">
+  <p class="kick a">Business model</p>
+  <p class="h1 a" style="--d:.12s">We only earn when <span class="grad">fans fund a Drop.</span></p>
+  <div class="abs f fl" style="left:128px;top:268px;display:flex;align-items:baseline;gap:18px"><p class="grad" style="font:800 56px/1 var(--syne);letter-spacing:-2px">≈10%</p><p class="t28" style="color:var(--txt)">of what fans raise stays with ORBIT (2029). <b class="c-lime">Nothing</b> if a Drop isn’t funded.</p></div>
+  <div class="abs" style="left:128px;top:366px;width:1664px;display:flex;gap:24px" id="plans"></div>
+</section>
+
+<!-- ============ 9 COMPETITION ============ -->
+<section class="slide" data-label="COMPETITION" data-title="Competition" data-notes="[0:20] “Who else is out there? Kickstarter, Indiegogo, Patreon and Bandcamp help fans support artists, but fans only get rewards. ANote Music, SongVest and JKBX let you invest in music, but only in songs that already exist, by established artists. And most emerging artists just pay from their own savings.” [CLICK] “ORBIT is the only one where fans fund new music by emerging artists, get perks, and can share in its success.”">
+  <p class="kick a">Competition</p>
+  <p class="h1 a" style="--d:.12s">Fans fund <span class="grad">new music.</span> Only on ORBIT.</p>
+  <div class="abs" style="left:128px;top:300px;width:1664px;height:600px" id="quad">
+    <div class="abs f fade" style="left:840px;top:0;width:824px;height:300px;border-radius:0 28px 0 0;background:radial-gradient(600px 300px at 70% 40%,rgba(205,251,90,.18),transparent 70%)"></div>
+    <div class="abs a fade" style="--d:.3s;left:832px;top:0;width:2px;height:600px;background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.1))"></div>
+    <div class="abs a fade" style="--d:.3s;left:0;top:300px;width:1664px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.45))"></div>
+    <p class="abs mono a fade" style="--d:.5s;left:852px;top:0;font-size:24px;font-weight:700;color:var(--lime)">↑ NEW PROJECTS · EMERGING ARTISTS</p>
+    <p class="abs mono a fade" style="--d:.5s;left:852px;top:566px;font-size:24px;font-weight:700;color:var(--dim)">↓ EXISTING SONGS · ESTABLISHED ARTISTS</p>
+    <p class="abs mono a fade" style="--d:.5s;left:0;top:316px;font-size:24px;font-weight:700;color:var(--dim)">← REWARDS ONLY</p>
+    <p class="abs mono a fade" style="--d:.5s;right:0;top:316px;font-size:24px;font-weight:700;color:var(--lime)">REVENUE SHARE →</p>
+    <p class="abs mono a fade" style="--d:.6s;left:40px;top:34px;font-size:24px;color:var(--dim)">REWARD CROWDFUNDING</p>
+    <p class="abs mono a fade" style="--d:.6s;right:24px;top:520px;font-size:24px;color:var(--dim)">MUSIC ROYALTY INVESTING</p>
+    <div class="abs f zoom" style="left:890px;top:50px;width:750px;height:200px">
+      <div class="abs pulse" style="inset:0;border-radius:28px;border:2px solid var(--lime);animation-duration:3s"></div>
+      <div class="abs" style="inset:0;border-radius:28px;background:linear-gradient(120deg,rgba(205,251,90,.22),rgba(61,231,255,.08));border:2px solid var(--lime);box-shadow:0 0 90px rgba(205,251,90,.35);display:flex;align-items:center;gap:28px;padding:0 36px">
+        <img src="assets/planet.png" alt="ORBIT planet" style="width:140px" class="float">
+        <div style="display:flex;flex-direction:column;gap:12px"><p class="grad" style="font:800 64px/1 var(--syne);letter-spacing:-2px">ORBIT</p><div style="display:flex;gap:10px"><span class="pill">New music</span><span class="pill cyan">Perks</span><span class="pill vio">Revenue share</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 FINANCIALS ============ -->
+<section class="slide" data-label="THE ASK" data-title="Financials & ask" data-notes="[0:45] “The numbers. 2027 is our Berlin year: 21,000 euros of revenue and a small loss of 18,000, because we don’t pay ourselves. In 2028 we hire and open new cities: 226,000 euros of revenue and a planned loss of 121,000. In 2029 revenue reaches 1.05 million euros with 274,000 of EBITDA, profitable every month from April.” [CLICK] “That’s why we’re raising 200,000 euros of pre-seed now, closing in the first quarter of 2027. It funds the Berlin launch and our first hires, takes us to over 1,500 active artists and 2.5 million euros raised by fans in 2028, and to break-even — our cash never drops below 26,000 euros.” [CLICK] “No label. Just fans.”">
+  <p class="kick a">Financials &amp; the ask</p>
+  <p class="h1 a" style="--d:.12s">€1.05M revenue. <span class="grad">Profitable by 2029.</span></p>
+  <p class="abs mono a fade" style="--d:.3s;left:128px;top:296px;font-size:24px"><span class="c-lime">■ REVENUE</span> &nbsp;&nbsp; <span class="c-vio">■ EBITDA +</span> &nbsp;&nbsp; <span class="c-pink">■ EBITDA −</span></p>
+  <div class="abs" style="left:128px;top:340px;width:960px;height:600px" id="chart"></div>
+  <div class="abs f zoom" style="left:1148px;top:300px;width:644px;height:620px">
+    <div class="abs pulse" style="inset:0;border-radius:32px;border:2px solid var(--lime);animation-duration:3.2s"></div>
+    <div class="abs" style="inset:0;border-radius:32px;border:2px solid rgba(205,251,90,.75);background:linear-gradient(160deg,rgba(205,251,90,.14),rgba(61,231,255,.04));box-shadow:0 0 100px rgba(205,251,90,.2);padding:44px 48px;display:flex;flex-direction:column;gap:18px">
+      <p class="mono c-lime" style="font-size:24px;font-weight:700;letter-spacing:4px">THE ASK</p>
+      <p class="grad" style="font:800 100px/1 var(--syne);letter-spacing:-4px;white-space:nowrap">€200k</p>
+      <p class="t32" style="font-weight:700">Pre-seed · closing Q1 2027</p>
+      <div style="height:1px;background:rgba(255,255,255,.2)"></div>
+      <p class="t28">→ Berlin launch + first hires; <b>1,543 artists</b> and <b>€2.5M</b> raised by fans in 2028</p>
+      <p class="t28">→ <b>EBITDA-positive</b> every month from April 2029</p>
+      <p class="f" style="font:800 40px var(--syne);letter-spacing:-1px;margin-top:6px;white-space:nowrap">No label. <span class="grad">Just fans.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 Q&A ============ -->
+<section class="slide" data-label="Q&amp;A" data-title="Q&A" data-notes="[Closing] “Remember the artist you thought of at the beginning? With ORBIT, their next record is one Drop away. Scan the code and try the demo. Thank you — we’re happy to take your questions.” (Appendix slides follow: press → to reach them, or type the slide number and Enter.)">
+  <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><g class="spin" style="transform-origin:1180px 560px"><ellipse cx="1180" cy="560" rx="760" ry="250" fill="none" stroke="rgba(155,123,255,.35)" stroke-width="2" transform="rotate(-8 1180 560)"/></g><g class="spin rev" style="transform-origin:1180px 560px"><ellipse cx="1180" cy="560" rx="620" ry="330" fill="none" stroke="rgba(255,61,203,.25)" stroke-width="2" transform="rotate(12 1180 560)"/></g></svg>
+  <div class="abs a left" style="--d:.15s;left:128px;top:150px;width:560px;height:746px;border-radius:32px;overflow:hidden;border:2px solid rgba(205,251,90,.6);box-shadow:0 0 90px rgba(205,251,90,.25);transform:rotate(-2deg)">
+    <img src="assets/team.jpg" alt="The ORBIT team at the CIC Berlin demo table" style="width:100%;height:100%;object-fit:cover">
+    <div class="abs" style="left:0;right:0;bottom:0;padding:20px 26px;background:linear-gradient(transparent,rgba(11,9,24,.92))"><p class="mono" style="font-size:22px;color:var(--txt);white-space:nowrap">Giuseppe · Beatrice · Laasya · CC</p></div>
+  </div>
+  <div class="abs" style="left:780px;top:240px;width:600px">
+    <p class="kick a" style="--d:.3s">Thank you</p>
+    <p class="a pop" style="--d:.45s;font:800 160px/0.9 var(--syne);letter-spacing:-7px;margin-top:20px;white-space:nowrap"><span class="grad">Q&amp;A</span></p>
+    <p class="a" style="--d:.7s;font:800 46px/1.15 var(--syne);letter-spacing:-1px;margin-top:40px">No label.<br>Just fans.</p>
+  </div>
+  <div class="abs a right" style="--d:.6s;left:1432px;top:300px;width:360px">
+    <div class="card" style="padding:26px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center">
+      <div style="background:#F3F0E8;border-radius:18px;padding:14px"><img src="assets/qr.svg" alt="QR code to the ORBIT demo" style="width:250px;height:250px;display:block"></div>
+      <p style="font:800 32px var(--syne)">Try the demo</p>
+      <p class="mono c-lime" style="font-size:24px">orbit-demo-tau<br>.vercel.app</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPENDIX ============ -->
+<section class="slide" data-label="APPENDIX" data-title="Appendix" data-notes="Appendix index. Jump straight to a slide by typing its number and Enter (A1 = 13 … A8 = 20).">
+  <p class="kick a">Q&amp;A backup</p>
+  <p class="a" style="--d:.1s;font:800 150px/0.95 var(--syne);letter-spacing:-6px;margin-top:30px">Appen<span class="grad">dix</span></p>
+  <div class="abs" style="left:128px;top:520px;width:1664px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px" id="apxIndex"></div>
+</section>
+
+<section class="slide" data-label="A1 USE OF FUNDS" data-title="A1 Use of funds" data-notes="“The 200k follows our cost plan: about half team and product, a third artist acquisition, the rest tech, legal set-up for Invest and a small buffer. With revenue growing, it carries us to monthly break-even in April 2029 without new money.” Split based on the 2028 cost mix in the financial plan (team ≈50%, acquisition ≈36%, tech ≈7%, ops/legal ≈7%).">
+  <p class="kick a">Use of funds</p><p class="h1 a" style="--d:.1s">€200k pre-seed, <span class="grad">to break-even.</span></p>
+  <div class="abs a fade" style="--d:.25s;left:128px;top:300px;width:1664px;height:56px;border-radius:14px;overflow:hidden;display:flex" id="fundBar"></div>
+  <div class="abs" style="left:128px;top:380px;width:1664px" id="fundRows"></div>
+  <div class="abs" style="left:128px;top:780px;width:1664px;display:flex;gap:20px" id="fundKpi"></div>
+</section>
+
+<section class="slide" data-label="A2 UNIT ECONOMICS" data-title="A2 Unit economics" data-notes="“CAC rises as we add paid ads, but CLV grows faster: CLV/CAC goes from 2.6x to 7.4x, above the 3x benchmark from 2028, and payback falls under 4 months by 2029. One average Drop of 3,500 euros leaves us about 300 euros of gross profit.”">
+  <p class="kick a">Unit economics</p><p class="h1 a" style="--d:.1s">CLV/CAC <span class="grad">above 3x from 2028.</span></p>
+  <div class="abs a left" style="--d:.2s;left:128px;top:330px;width:980px" id="ueTable"></div>
+  <div class="abs card a right" style="--d:.35s;left:1188px;top:300px;width:604px;padding:32px 34px;display:flex;flex-direction:column;gap:14px">
+    <p class="mono c-lime" style="font-size:24px;font-weight:700;letter-spacing:3px">ONE DROP · 2028</p>
+    <p style="font:800 52px var(--syne);letter-spacing:-2px">€3,500 raised</p>
+    <div style="height:1px;background:rgba(255,255,255,.14)"></div>
+    <div style="display:flex;justify-content:space-between" class="t28"><span>Artist success fee 8%</span><b>€280</b></div>
+    <div style="display:flex;justify-content:space-between" class="t28"><span>Fan service fee 1.25%</span><b>€44</b></div>
+    <div style="display:flex;justify-content:space-between" class="t28"><span>AI crew &amp; hosting</span><b class="c-pink">−€17</b></div>
+    <div style="height:1px;background:rgba(255,255,255,.14)"></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:700 30px var(--sans)">Gross profit to ORBIT</span><span class="c-lime" style="font:800 44px var(--syne)">≈€307</span></div>
+    <p class="t24" style="color:var(--dim)">Card fees passed through. The artist gets the rest, paid at each milestone.</p>
+  </div>
+</section>
+
+<section class="slide" data-label="A3 ASSUMPTIONS" data-title="A3 Key assumptions" data-notes="“Read it top to bottom: artists join, some stay active, they launch Drops, about 6 in 10 get funded, at an average goal of 3 to 4 thousand euros. That gives the money raised by fans, and we keep about 10% of it. Each number is stress-tested on the next slide.”">
+  <p class="kick a">Key assumptions</p><p class="h1 a" style="--d:.1s">How the plan grows, <span class="grad">year by year.</span></p>
+  <div class="abs a fade" style="--d:.2s;left:128px;top:300px;width:1664px" id="asTable"></div>
+  <p class="src abs" style="left:128px;top:920px">Every assumption and its source: “ORBIT – Financial Plan: Assumptions, Sources &amp; Stress Test”</p>
+</section>
+
+<section class="slide" data-label="A4 STRESS TEST" data-title="A4 Stress test" data-notes="“We stress-tested every key assumption. The plan survives higher CAC, higher churn, a better success rate and even a 6-month delay of the pre-seed. It needs extra money only if Drops succeed much less often or goals are 25% smaller. Then the gap is about 50k, and we close it by cutting paid ads and delaying a hire.” Lowest cash = lowest month-end cash over 36 months (negative = funding gap).">
+  <p class="kick a">Stress test</p><p class="h1 a" style="--d:.1s">What breaks the plan, <span class="grad">and our fix.</span></p>
+  <div class="abs a fade" style="--d:.2s;left:128px;top:290px;width:1664px" id="stTable"></div>
+  <p class="abs t24" style="left:128px;top:900px;width:1664px"><b>If a downside shows up:</b> cut paid ads first, delay the second hire, keep the success fee at 8%.</p>
+</section>
+
+<section class="slide" data-label="A5 MONEY FLOW" data-title="A5 Money flow & regulation" data-notes="“Where does the money sit? Never with us. Pledges go to a licensed payment provider and are released to the artist at each milestone; if a Drop fails, fans are refunded. Invest runs through a licensed EU crowdfunding partner under the ECSP regulation, so we don’t need our own licence.” (To be confirmed with the chosen partners and a lawyer before launch.)">
+  <p class="kick a">Money flow &amp; regulation</p><p class="h1 a" style="--d:.1s">ORBIT never holds <span class="grad">the fans’ money.</span></p>
+  <div class="abs" style="left:128px;top:320px;width:1664px;display:flex;align-items:center;justify-content:space-between" id="flow"></div>
+  <div class="abs" style="left:128px;top:600px;width:1664px;display:flex;gap:20px" id="regs"></div>
+</section>
+
+<section class="slide" data-label="A6 GO-TO-MARKET" data-title="A6 Go-to-market" data-notes="“We start where we are strong: Berlin, with 10 pilot Drops from our own network. Most artists come from community, ambassadors and referrals, about 60 to 70 euros per artist; referrals are free. In 2028 we open Milan with the 11 partners we already work with and start paid ads. We never pay for fans: each artist brings about 70 of them.”">
+  <p class="kick a">Go-to-market</p><p class="h1 a" style="--d:.1s">Artists first, <span class="grad">city by city.</span></p>
+  <div class="abs a left" style="--d:.2s;left:128px;top:300px;width:880px" id="chTable"></div>
+  <div class="abs a right" style="--d:.3s;left:1088px;top:300px;width:704px;display:flex;flex-direction:column;gap:22px" id="playbook"></div>
+  <div class="abs a fade" style="--d:.45s;left:128px;top:800px;width:1664px;display:flex;gap:18px" id="gtmKpi"></div>
+</section>
+
+<section class="slide" data-label="A7 RISKS" data-title="A7 Risks" data-notes="Use this slide if the jury asks “what is your biggest risk?”. Honest answer: Drop success rate. That’s why we start with small goals and only launch a Drop when the artist already has fans ready.">
+  <p class="kick a">Risks &amp; mitigations</p><p class="h1 a" style="--d:.1s">Our risks, <span class="grad">and our answer.</span></p>
+  <div class="abs a fade" style="--d:.2s;left:128px;top:300px;width:1664px" id="riskTable"></div>
+</section>
+
+<section class="slide" data-label="A8 P&amp;L" data-title="A8 P&L" data-notes="Full P&L from the financial plan. 2027: small loss before the grant, no salaries. 2028: we hire and grow; planned loss covered by the pre-seed raised in 2027. 2029: 26% EBITDA margin.">
+  <p class="kick a">P&amp;L 2027–2029</p><p class="h1 a" style="--d:.1s">The full picture.</p>
+  <div class="abs a fade" style="--d:.2s;left:128px;top:290px;width:1664px" id="plTable"></div>
+  <p class="src abs" style="left:128px;top:920px">* includes a €30k non-repayable grant (EXIST / Initiative Musik) · €5k founders’ equity · €200k pre-seed, March 2027</p>
+</section>
+
+<div id="progress"></div>
+</div>
+<div id="notes"><div class="meta"><span id="nMeta"></span><span id="nTime">00:00</span><span id="nNext"></span></div><div id="nText"></div></div>
+<div id="help">→ / space / click: next · ← back · N notes · F fullscreen · number+Enter: jump</div>
+
+<script>
+/* ---------- content builders ---------- */
+const $=s=>document.querySelector(s);
+const H=(sel,html)=>{const e=$(sel);if(e)e.innerHTML=html};
+// drafts folder
+const drafts=[['EP_final_v7.wav','no budget to mix','#FF3DCB'],['music_video_storyboard.pdf','€2,400 short','#FF3DCB'],['vinyl_run_quote.pdf','on hold','#9B7BFF'],['clubnight_lineup.docx','cancelled','#9B7BFF'],['single_master_v3.wav','never released','#8C88A3']];
+H('#drafts',drafts.map((d,i)=>`<div class="a left" style="--d:${.6+i*.18}s;display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B9B4CC" stroke-width="1.6"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span style="flex:1;font:500 26px var(--mono);color:#F3F0E8;letter-spacing:0">${d[0]}</span><span style="font:700 22px var(--mono);color:${d[2]};border:1px solid ${d[2]};padding:4px 12px;border-radius:999px">${d[1]}</span></div>`).join(''));
+// perks
+const ic={vinyl:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#CDFB5A"/>',shirt:'<path d="M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2 3-4 3s-3-1-4-3z"/>',phones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',people:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21c1-6 4-7 7-7s6 1 7 7M16 14c3 0 5 1 6 6"/>',ticket:'<path d="M2 7h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z"/><path d="M15 7v12" stroke-dasharray="2 2"/>'};
+H('#perks',[['vinyl','Signed vinyl'],['shirt','Exclusive merch'],['phones','Early access'],['mic','Private concerts'],['people','Meet the artist'],['ticket','Guest list']].map(([k,t])=>`<div style="display:flex;gap:10px;align-items:center;padding:10px 18px;border-radius:999px;background:rgba(205,251,90,.08);border:1px solid rgba(205,251,90,.35)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CDFB5A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg><span style="font:700 24px var(--sans)">${t}</span></div>`).join(''));
+// market rings
+const R=[[540,'#9B7BFF','TAM','€2.3B','7M self-releasing artists'],[400,'#3DE7FF','SAM','€264M','≈800k career artists, EU'],[264,'#CDFB5A','BEACHHEAD','€40M','electronic & DJs'],[136,'#FF3DCB','SOM 2029','€1.05M','']];
+H('#rings',R.map(([d,c,l,a,t],i)=>`<div class="abs a pop" style="--d:${.4+i*.22}s;left:${(540-d)/2}px;top:${540-d}px;width:${d}px;height:${d}px;border-radius:50%;border:2px solid ${c};background:radial-gradient(circle at 50% 30%,rgba(255,255,255,${i==3?.2:.1}),rgba(255,255,255,.01) 70%);display:flex;flex-direction:column;align-items:center;${l=='SOM 2029'?'justify-content:center':'padding-top:12px'};text-align:center;gap:2px">${l=='SOM 2029'?`<p style="font:800 26px var(--syne);color:${c}">${a}</p><p class="mono" style="font-size:24px">SOM</p>`:`<p class="mono" style="font-size:24px;font-weight:700;color:${c}">${l}</p><p style="font:800 30px var(--syne);color:${c}">${a}</p><p class="t24">${t}</p>`}</div>`).join(''));
+// timeline
+const TL=[['NOW','#CDFB5A','Working demo, tested at CIC Berlin'],['Q1 2027','#CDFB5A','€200k pre-seed closes · 10 pilot Drops in Berlin'],['2027','#3DE7FF','Berlin launch + payment partner'],['JAN 2028','#9B7BFF','Invest via licensed partner · Milan'],['DEC 2028','#FF3DCB','Phase 2: ORBIT Pro & Fan Club']];
+H('#timeline',TL.map(([t,c,d],i)=>`<div class="a left" style="--d:${.5+i*.2}s;display:flex;gap:22px;align-items:flex-start"><div style="width:22px;height:22px;margin-top:4px;border-radius:50%;background:${c};box-shadow:0 0 20px ${c};flex-shrink:0"></div><div><p class="mono" style="font-size:24px;font-weight:700;color:${c}">${t}</p><p style="font-size:26px;line-height:1.3">${d}</p></div></div>`).join(''));
+// plans
+const PL=[['FOR ARTISTS','Artist','Free','to start','6% → 8% success fee',['Only if the Drop is funded','AI label crew included','Paid at each milestone'],'Start a Drop','#CDFB5A','CORE',0],
+['FOR FANS','Fan','Free','to join','+0.75% → 1.25% per pledge',['Perks money can’t buy','Full refund if not funded','Every euro tracked'],'Back a Drop','#3DE7FF','',0],
+['FOR ARTISTS','ORBIT Pro','€9.99','/ month','Phase 2 · from 2028',['Advanced AI tools','Release analytics','Priority on Discover'],'Coming 2028','#9B7BFF','PHASE 2',1],
+['FOR FANS','Fan Club','€4.99','/ month','+ Invest: 1% a year',['Early access to Drops','Exclusive fan perks','Revenue share via partner'],'Coming 2028','#FF3DCB','PHASE 2',1]];
+H('#plans',PL.map(([w,n,p,u,f,fs,cta,c,b,late],i)=>`<div class="${late?'f':'a'} ${late?'':'rise'}" style="--d:${.3+i*.2}s;flex:1;position:relative"><div class="card" style="height:580px;padding:34px 28px 26px;display:flex;flex-direction:column;gap:14px;${i==0?'border:2px solid #CDFB5A;box-shadow:0 0 70px rgba(205,251,90,.25)':''}">${b?`<span class="pill" style="position:absolute;left:24px;top:-20px;background:${c}">${b}</span>`:''}<p class="mono" style="font-size:24px;font-weight:700;color:${c};letter-spacing:2px">${w}</p><p style="font:800 34px var(--syne);letter-spacing:-1px">${n}</p><p style="white-space:nowrap"><span style="font:800 48px var(--syne);letter-spacing:-2px">${p}</span> <span class="t24">${u}</span></p><p style="font:700 24px var(--sans);color:${c}">${f}</p><div style="height:1px;background:rgba(255,255,255,.12)"></div><div style="display:flex;flex-direction:column;gap:12px;flex:1">${fs.map(x=>`<div style="display:flex;gap:10px;align-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-11"/></svg><span style="font-size:24px">${x}</span></div>`).join('')}</div><div style="text-align:center;padding:14px 0;border-radius:14px;font:700 24px var(--sans);${i<2?`background:${c};color:#14111F`:`border:1px solid ${c};color:${c}`}">${cta}</div></div></div>`).join(''));
+// competitors (logos: drop files in assets/logos/<id>.svg or .png; names show until then)
+const CP=[['kickstarter','Kickstarter',60,100,0],['indiegogo','Indiegogo',330,170,0],['patreon','Patreon',110,220,0],['bandcamp','Bandcamp',480,100,0],['anote','ANote Music',900,370,0],['songvest','SongVest',1210,410,0],['jkbx','JKBX',1010,460,0],['','Paying from own savings',110,430,1]];
+$('#quad').insertAdjacentHTML('beforeend',CP.map(([id,n,x,y,dim],i)=>`<div class="abs a pop comp" data-logo="${id}" style="--d:${.8+i*.15}s;left:${x}px;top:${y}px;height:64px;padding:0 26px;border-radius:32px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,${dim?.03:.92});border:1px ${dim?'dashed':'solid'} rgba(255,255,255,.3)"><img alt="${n} logo" style="height:34px;display:none"><span style="font:700 28px var(--sans);color:${dim?'#B9B4CC':'#14111F'}">${n}</span></div>`).join(''));
+document.querySelectorAll('.comp[data-logo]').forEach(el=>{const id=el.dataset.logo;if(!id)return;const img=el.querySelector('img');const tryExt=['svg','png'];let k=0;img.onload=()=>{img.style.display='block';el.querySelector('span').style.display='none'};img.onerror=()=>{k++;if(k<tryExt.length)img.src=`assets/logos/${id}.${tryExt[k]}`};img.src=`assets/logos/${id}.${tryExt[0]}`});
+// chart
+const Y=[['2027','€21k',8,'−€18k',-7],['2028','€226k',86,'−€121k',-46],['2029','€1.05M',380,'+€274k',100]];
+H('#chart',`<div class="abs" style="left:0;right:0;top:440px;height:2px;background:rgba(255,255,255,.4)"></div>`+Y.map(([y,r,rh,e,eh],i)=>{const x=20+i*320;return `<div class="abs growy" style="--d:${.4+i*.35}s;left:${x}px;top:${440-rh}px;width:110px;height:${rh}px;border-radius:10px 10px 0 0;background:linear-gradient(#CDFB5A,#3DE7FF);box-shadow:0 0 40px rgba(205,251,90,.25)"></div><p class="abs a fade" style="--d:${1+i*.35}s;left:${x-40}px;top:${440-rh-44}px;width:190px;text-align:center;font:800 28px var(--sans);color:#CDFB5A">${r}</p>`+(eh>0?`<div class="abs growy" style="--d:${.6+i*.35}s;left:${x+130}px;top:${440-eh}px;width:110px;height:${eh}px;border-radius:10px 10px 0 0;background:linear-gradient(#9B7BFF,#5B3FD6)"></div><p class="abs a fade" style="--d:${1.2+i*.35}s;left:${x+90}px;top:${440-eh-44}px;width:190px;text-align:center;font:800 28px var(--sans);color:#9B7BFF">${e}</p>`:`<div class="abs growy dn" style="--d:${.6+i*.35}s;left:${x+130}px;top:442px;width:110px;height:${-eh}px;border-radius:0 0 10px 10px;background:repeating-linear-gradient(45deg,#FF3DCB 0 8px,#C02A9A 8px 16px)"></div><p class="abs a fade" style="--d:${1.2+i*.35}s;left:${x+90}px;top:${450-eh}px;width:190px;text-align:center;font:800 28px var(--sans);color:#FF3DCB">${e}</p>`)+`<p class="abs" style="left:${x}px;top:${540}px;width:240px;text-align:center;font:800 32px var(--syne)">${y}</p>`}).join(''));
+// appendix index
+H('#apxIndex',[['A1','Use of funds'],['A2','Unit economics'],['A3','Key assumptions'],['A4','Stress test'],['A5','Money flow & regulation'],['A6','Go-to-market'],['A7','Risks & mitigations'],['A8','P&L 2027–2029']].map(([a,t],i)=>`<div class="a rise go" data-go="${13+i}" style="--d:${.2+i*.07}s;cursor:pointer;display:flex;gap:22px;align-items:center;padding:20px 0;border-top:1px solid rgba(255,255,255,.12)"><span class="mono c-lime" style="font-size:26px;font-weight:700;width:60px">${a}</span><span style="font-size:30px">${t}</span></div>`).join(''));
+// A1
+const UF=[['Team & product','€90k',45,'#CDFB5A','2 hires (developer + artist success), founders’ salaries from 2028'],['Artist acquisition','€70k',35,'#3DE7FF','Ads, events, club nights, 15 → 40 university ambassadors'],['Tech & AI crew','€16k',8,'#9B7BFF','AI label crew, hosting, tools, equipment'],['Legal, compliance & ops','€14k',7,'#FF3DCB','Invest partner set-up, payments, accounting, coworking'],['Safety buffer','€10k',5,'#B9B4CC','Kept in cash']];
+H('#fundBar',UF.map(u=>`<div style="width:${u[2]}%;background:${u[3]}"></div>`).join(''));
+H('#fundRows',UF.map(([n,a,p,c,d],i)=>`<div class="a left" style="--d:${.3+i*.1}s;display:grid;grid-template-columns:28px 360px 150px 80px 1fr;gap:16px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)"><div style="width:22px;height:22px;border-radius:6px;background:${c}"></div><b style="font-size:28px">${n}</b><span style="font:800 32px var(--syne);color:${c}">${a}</span><span class="mono c-mut" style="font-size:24px">${p}%</span><span class="t24">${d}</span></div>`).join(''));
+H('#fundKpi',[['1,543','active artists by Dec 2028','#CDFB5A'],['€2.5M','raised by fans in 2028','#3DE7FF'],['Apr 2029','EBITDA-positive every month','#9B7BFF'],['€65k','lowest cash in 2028–29 (Mar 2029)','#FF3DCB']].map(([n,t,c],i)=>`<div class="card a pop" style="--d:${.8+i*.12}s;flex:1;padding:22px 24px"><p style="font:800 44px var(--syne);letter-spacing:-1.5px;color:${c}">${n}</p><p class="t24" style="color:var(--txt)">${t}</p></div>`).join(''));
+// tables helper
+function table(cols,head,rows,opt={}){return `<div style="display:grid;grid-template-columns:${cols};column-gap:22px;align-items:center">`+head.map((h,i)=>`<p class="mono" style="font-size:24px;font-weight:700;color:#B9B4CC;text-align:${i&&opt.right&&opt.right.includes(i)?'right':'left'}">${h}</p>`).join('')+rows.map(r=>`<div style="grid-column:1/-1;height:1px;background:rgba(255,255,255,${r.bold?.25:.12});margin:9px 0"></div>`+r.c.map((x,i)=>`<p style="font-size:${opt.fs||27}px;${r.bold||i==0?'font-weight:700;':''}text-align:${i&&opt.right&&opt.right.includes(i)?'right':'left'};color:${(r.col&&r.col[i])||(i==0?'#F3F0E8':'#F3F0E8')};white-space:${opt.wrap&&opt.wrap.includes(i)?'normal':'nowrap'}">${x}</p>`).join('')).join('')+`</div>`}
+H('#ueTable',table('1fr 160px 160px 160px',['','2027','2028','2029'],[['CAC per new artist','€41','€70','€76'],['CLV per new artist (gross profit)','€106','€307','€564'],['CLV / CAC','2.6x','4.4x','7.4x'],['CAC payback (months)','7.7','5.7','3.8'],['ARPU per active artist / month','€9','€19','€28']].map(r=>({c:r,col:[0,0,0,'#CDFB5A']})),{right:[1,2,3],fs:30}));
+H('#asTable',table('430px 170px 170px 170px 1fr',['ASSUMPTION','2027','2028','2029','WHAT IT MEANS'],[['New artists per year','692','2,312','5,611','Community, referrals, ambassadors, events, paid ads'],['Active artists in December','354','1,543','4,526','35% → 25% leave after month 1, then 5% → 3.5% a month'],['Drops funded','101','650','2,362','55% → 60% → 62% of launched Drops reach their goal'],['Average Drop goal','€3,000','€3,500','€4,000','An EP, a video, a vinyl run, a club night'],['Money raised by fans','€318k','€2.5M','€10.4M','Drops funded × goal × a little over-funding'],['Average pledge','€40','€42','€45','About 80–100 pledges per funded Drop'],['ORBIT take rate','6.75%','9.0%','10.1%','Success fee + fan fee (+ Invest and Pro from 2028/29)']].map(r=>({c:r,col:[0,0,0,'#CDFB5A','#B9B4CC']})),{right:[1,2,3],wrap:[4],fs:26}));
+const ST=[['Base case','€1.05M','+€274k','€26k','Apr 2029',1],['Drop success 70%','€1.18M','+€401k','€27k','Mar 2029',1],['Paid CAC ×2','€0.88M','+€113k','€7k','May 2029',1],['Churn +50%','€0.91M','+€139k','€17k','May 2029',1],['Pre-seed 6 months late','€1.05M','+€274k','€18k','Apr 2029',1],['Drop success 45%','€0.78M','+€5k','−€56k','Jul 2029',0],['Funding goal −25%','€0.80M','+€31k','−€48k','Jun 2029',0],['Combined downside','€0.57M','−€189k','−€204k','Dec 2029',0]];
+H('#stTable',table('420px 1fr 1fr 1fr 1fr 230px',['SCENARIO','REVENUE 2029','EBITDA 2029','LOWEST CASH','BREAK-EVEN','VERDICT'],ST.map(r=>{const c=r[5]?'#CDFB5A':'#FF3DCB';return {c:[r[0],r[1],r[2],r[3],r[4],r[5]?'SURVIVES':'NEEDS €'],col:[0,0,0,c,0,c]}}),{right:[1,2,3,4,5],fs:26}));
+H('#flow',[['Fan','pledges on a Drop','#3DE7FF',280],['Payment partner','licensed provider, holds funds until the goal is met','#CDFB5A',380],['Artist','paid at each milestone','#9B7BFF',280],['ORBIT','takes its fee only if funded','#FF3DCB',300]].map(([t,s,c,w],i)=>`<div class="a pop" style="--d:${.3+i*.25}s;width:${w}px;text-align:center;padding:24px 16px;border-radius:24px;background:rgba(255,255,255,.06);border:2px solid ${c}"><p style="font:800 30px var(--syne)">${t}</p><p class="t24" style="margin-top:6px">${s}</p></div>`).join(`<svg class="a fade" style="--d:.6s" width="90" height="40" viewBox="0 0 90 40"><path d="M4 20H76" stroke="#CDFB5A" stroke-width="3"/><path d="M66 8L82 20L66 32" fill="none" stroke="#CDFB5A" stroke-width="3"/></svg>`));
+H('#regs',[['REWARD DROPS · 2027','Perks, not securities: reward crowdfunding. Pledges collected and paid out by a licensed payment provider (PSD2).','#CDFB5A'],['INVEST · FROM 2028','Revenue share offered through a licensed EU crowdfunding partner (ECSP, Reg. 2020/1503). ORBIT earns a 1% management fee.','#9B7BFF'],['NO LICENCE NEEDED BY US','We stay a marketplace and tech layer. Partners carry the payment and investment licences.','#FF3DCB']].map(([t,d,c],i)=>`<div class="card a rise" style="--d:${1.2+i*.15}s;flex:1;padding:24px 26px"><p class="mono" style="font-size:24px;font-weight:700;color:${c}">${t}</p><p style="font-size:24px;line-height:1.35;margin-top:8px">${d}</p></div>`).join(''));
+H('#chTable',table('1fr 130px 160px',['CHANNEL · 2028','ARTISTS','COST / ARTIST'],[['Community, podcast & club nights','603','€64'],['Paid social ads (IG, TikTok)','600','€60'],['University ambassadors','540','€66'],['Referrals from artists','329','€0'],['Events (ADE, IMS, Berlin)','240','€67']].map(r=>({c:r})).concat([{c:['Total · blended CAC','2,312','€70'],bold:1,col:[0,0,'#CDFB5A']}]),{right:[1,2],fs:26}));
+H('#playbook',[['Q1 2027','Berlin pilot','10 Drops with artists from our 200+ network, launched at CIC and club nights','#CDFB5A'],['2027','Berlin community','5 university ambassadors, podcast, monthly ORBIT nights · 354 artists','#CDFB5A'],['2028','Milan + new cities','Our 11 club, label & promoter partners in Milan · 15 ambassadors · paid ads start · 1,543 artists','#3DE7FF'],['2029','Europe','40 ambassadors, paid ads at scale, ADE and IMS · 4,526 artists','#9B7BFF']].map(([y,t,d,c])=>`<div style="display:flex;gap:18px"><div style="width:18px;height:18px;margin-top:8px;border-radius:9px;background:${c};flex-shrink:0"></div><div><p class="mono" style="font-size:24px;font-weight:700;color:${c}">${y} · <span style="color:#F3F0E8">${t}</span></p><p class="t24">${d}</p></div></div>`).join(''));
+H('#gtmKpi',[['200+','artists in our network','#CDFB5A'],['~70','fans join with each artist','#3DE7FF'],['€0','spent to acquire fans','#9B7BFF'],['€70','CAC 2028, paid back in ~6 months','#FF3DCB']].map(([n,t,c])=>`<div class="card" style="flex:1;display:flex;gap:16px;align-items:center;padding:16px 22px"><p style="font:800 40px var(--syne);color:${c};white-space:nowrap">${n}</p><p class="t24" style="color:var(--txt)">${t}</p></div>`).join(''));
+H('#riskTable',table('520px 1fr',['RISK','MITIGATION'],[['Few Drops get funded','Small first goals, Drop coaching by the AI crew, launch only with a fan list ready'],['Artists don’t deliver','Money released at milestones, public budget, refunds if a Drop stops'],['Regulation on Invest','Only through a licensed partner; Invest is phase 2, not the core business'],['Big players copy us','Our network and community in the electronic scene; Drops and fan history stay on ORBIT'],['Pre-seed closes late','2027 runs lean on founders’ money and the grant: up to 10 months of delay is covered']].map(r=>({c:[r[0],`<span style="color:#B9B4CC;font-weight:400">${r[1]}</span>`]})),{wrap:[1],fs:28}));
+H('#plTable',table('1fr 230px 230px 230px',['','2027','2028','2029'],[{c:['Revenue','€21k','€226k','€1,048k'],bold:1,col:[0,'#CDFB5A','#CDFB5A','#CDFB5A']},{c:['Success fee (artists)','€19k','€200k','€831k']},{c:['Fan service fee','€2k','€25k','€130k']},{c:['Invest + Pro + Fan Club','–','€1k','€87k']},{c:['Cost of service','−€3k','−€15k','−€45k']},{c:['Marketing','−€19k','−€90k','−€258k']},{c:['Team & operating costs','−€17k','−€242k','−€471k']},{c:['EBITDA','−€18k','−€121k','+€274k'],bold:1,col:[0,'#CDFB5A','#CDFB5A','#CDFB5A']},{c:['Net profit','+€8k*','−€122k','+€226k']},{c:['Cash at year end','€213k','€89k','€315k'],bold:1,col:[0,'#CDFB5A','#CDFB5A','#CDFB5A']}],{right:[1,2,3],fs:26}));
+
+/* ---------- slide 1 visualizer ring ---------- */
+(()=>{const g=$('#viz');let s='';const N=72;for(let i=0;i<N;i++){const a=i/N*360;const c=['#CDFB5A','#3DE7FF','#9B7BFF','#FF3DCB'][i%4];s+=`<rect class="vb" x="-3" y="-330" width="6" height="60" rx="3" fill="${c}" opacity=".7" transform="rotate(${a})"/>`}g.innerHTML=s;const bars=[...g.querySelectorAll('.vb')];let t=0;function tick(){t+=.05;bars.forEach((b,i)=>{const h=30+50*Math.abs(Math.sin(t*1.7+i*.5)*Math.cos(t*.6+i*.13));b.setAttribute('height',h.toFixed(1));b.setAttribute('y',(-300-h).toFixed(1))});requestAnimationFrame(tick)}tick()})();
+
+/* ---------- team orbit ---------- */
+(()=>{const box=$('#orbitTeam');const P=[['Beatrice','long','#CDFB5A','Electronic'],['Giuseppe','phones','#3DE7FF','Techno & DJing'],['Laasya','wavy','#9B7BFF','Pop'],['CC','short','#FF3DCB','K-pop · hip-hop']];
+const els=P.map(([n,h,c,g])=>{const d=document.createElement('div');d.className='abs';d.style.cssText='width:200px;text-align:center';d.innerHTML=`<div style="width:150px;height:150px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,${c}66,${c}10 70%);border:3px solid ${c};box-shadow:0 0 50px ${c}66;display:flex;align-items:center;justify-content:center"><img src="assets/av_${h}.png" alt="Line drawing of ${n}" style="width:116px"></div><p style="font:800 30px var(--syne);margin-top:8px">${n}</p><span class="pill" style="background:${c};font-size:20px;padding:4px 14px">${g}</span>`;box.appendChild(d);return d});
+let t=0;const cx=480,cy=340,rx=400,ry=170;function tick(){t+=.0035;els.forEach((e,i)=>{const a=t+i*Math.PI/2;const x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);const s=.78+.22*(Math.sin(a)+1)/2;e.style.transform=`translate(${x-100}px,${y-120}px) scale(${s.toFixed(3)})`;e.style.zIndex=Math.round(s*100);e.style.opacity=(.55+.45*(Math.sin(a)+1)/2).toFixed(2)});requestAnimationFrame(tick)}tick()})();
+
+/* ---------- starfield ---------- */
+(()=>{const c=$('#stars'),x=c.getContext('2d');const S=[...Array(260)].map(()=>({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*1.6+.2,p:Math.random()*6,v:Math.random()*.15+.02}));let warp=0;window.warpStars=()=>{warp=1};function f(){x.clearRect(0,0,1920,1080);S.forEach(s=>{s.p+=.02;s.x-=s.v+warp*12;if(s.x<0){s.x=1920;s.y=Math.random()*1080}const a=.35+.45*Math.sin(s.p);x.fillStyle=`rgba(243,240,232,${a})`;if(warp>.05){x.fillRect(s.x,s.y,warp*30,s.r)}else{x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}});warp*=.93;requestAnimationFrame(f)}f()})();
+
+/* ---------- engine ---------- */
+const stage=$('#stage');const slides=[...document.querySelectorAll('.slide')];let cur=0,step=0;
+slides.forEach((s,i)=>{const lab=s.dataset.label;if(!s.querySelector('.rail'))s.insertAdjacentHTML('beforeend',`<div class="rail"><img src="assets/planet.png" alt=""><p>ORBIT <span>/ ${i<11?String(i+1).padStart(2,'0')+' ':''}${lab}</span></p><div class="eq"><i></i><i></i><i></i><i></i></div></div><img class="escp" src="assets/escp.png" alt="ESCP Business School logo"><div class="base"><span>ESCP MIM · Final pitch · Berlin</span><span><b>${i<11?String(i+1).padStart(2,'0'):'APX'}</b>${i<11?' / 11':''}</span></div>`);s._frags=[...s.querySelectorAll('.f')]});
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`;stage.style.transformOrigin='0 0';stage.style.left='50%';stage.style.top='50%';stage.style.transform=`translate(-50%,-50%) scale(${k})`;stage.style.transformOrigin='50% 50%'}
+addEventListener('resize',fit);fit();
+function countUp(scope){scope.querySelectorAll('[data-count]').forEach(el=>{if(el._done&&el.closest('.slide')===slides[cur])return;const to=+el.dataset.count,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';const t0=performance.now(),D=1400;el._done=1;(function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=pre+(to*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)})(t0)})}
+function show(i,st=0){i=Math.max(0,Math.min(slides.length-1,i));const prev=cur;slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('past',k<i)});if(prev!==i){slides[prev].querySelectorAll('[data-count]').forEach(e=>e._done=0);window.warpStars&&window.warpStars();
+  // restart entrance animations
+  slides[i].querySelectorAll('.a').forEach(e=>{e.style.animation='none';e.offsetHeight;e.style.animation=''})}
+  cur=i;step=st;slides[i]._frags.forEach((f,k)=>f.classList.toggle('on',k<st));
+  // count-ups not inside fragments
+  slides[i].querySelectorAll('[data-count]').forEach(el=>{if(!el.closest('.f'))countUp(el.parentElement)});
+  $('#progress').style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#'+(i+1));notes()}
+function next(){const s=slides[cur];if(step<s._frags.length){const f=s._frags[step];f.classList.add('on');step++;countUp(f);if(f.dataset.action==='video')playVideo();notes()}else if(cur<slides.length-1)show(cur+1,0)}
+function prev(){if(step>0){step--;slides[cur]._frags[step].classList.remove('on');notes()}else if(cur>0)show(cur-1,slides[cur-1]._frags.length)}
+/* video */
+const vid=$('#vid');
+function playVideo(){vid.style.display='block';vid.currentTime=0;const p=vid.play();const fs=vid.requestFullscreen||vid.webkitRequestFullscreen;let ok=false;if(fs){try{const r=fs.call(vid);ok=true;if(r&&r.catch)r.catch(()=>{vid.classList.add('inline')})}catch(e){}}if(!ok)vid.classList.add('inline')}
+function closeVideo(){vid.pause();vid.style.display='none';vid.classList.remove('inline');if(document.fullscreenElement===vid)document.exitFullscreen().catch(()=>{})}
+vid.addEventListener('ended',()=>{closeVideo()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&vid.style.display==='block'&&!vid.classList.contains('inline'))closeVideo()});
+/* notes */
+let t0=null;setInterval(()=>{if(t0){const s=Math.floor((Date.now()-t0)/1000);$('#nTime').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}},500);
+function notes(){const s=slides[cur];$('#nMeta').textContent=`${cur+1}/${slides.length} · ${s.dataset.title} · click ${step}/${s._frags.length}`;$('#nNext').textContent=cur<slides.length-1?'Next: '+slides[cur+1].dataset.title:'';$('#nText').textContent=s.dataset.notes||''}
+let typed='';
+addEventListener('keydown',e=>{if(vid.classList.contains('inline')&&(e.key==='Escape'||e.key==='ArrowRight'||e.key===' ')){closeVideo();e.preventDefault();return}
+ if(/^[0-9]$/.test(e.key)){typed+=e.key;return}
+ if(e.key==='Enter'&&typed){show(+typed-1,0);typed='';return}
+ typed='';
+ if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();if(!t0)t0=Date.now();next()}
+ else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev()}
+ else if(e.key==='n'||e.key==='N'){$('#notes').classList.toggle('show')}
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+ else if(e.key==='Home')show(0,0);else if(e.key==='End')show(slides.length-1,0)});
+stage.addEventListener('click',e=>{const g=e.target.closest('.go');if(g){show(+g.dataset.go-1,0);return}if(e.target===vid)return;if(!t0)t0=Date.now();next()});
+stage.addEventListener('contextmenu',e=>{e.preventDefault();prev()});
+const h=parseInt(location.hash.slice(1));show(h?h-1:0,0);
+</script>
+</body>
+</html>
